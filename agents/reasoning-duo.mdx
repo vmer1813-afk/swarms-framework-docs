@@ -39,6 +39,7 @@ Task Input → Reasoning Agent → Structured Analysis → Main Agent → Final 
 | `step` | `task: str, img: Optional[str] = None` | `None` | Runs one reasoning-agent → main-agent cycle and appends to the conversation |
 | `run` | `task: str, img: Optional[str] = None` | Formatted per `output_type` | Starts a new conversation, then processes the task through both agents for `max_loops` iterations |
 | `batched_run` | `tasks: List[str], imgs: Optional[List[str]] = None` | `list` | Processes multiple tasks sequentially. `imgs` pairs one image with each task and must be the same length as `tasks`, or `ValueError` is raised |
+| `usage` (property) | | `dict` | Provider token usage summed over `reasoning_agent` and `main_agent`: `input_tokens`, `output_tokens`, `cached_tokens`, `reasoning_tokens`, `total_tokens`. Zero before any run; grows across runs |
 
 ### Properties
 
